@@ -188,7 +188,7 @@ export const REGEXP_BEARER_CREDENTIAL_CONTROLS = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7
 export const REGEXP_OPAQUE_TOKEN_STRONG = new RegExp(`^[A-Za-z0-9_-]{${BEARER_OPAQUE_MIN_OCTETS},}$`)
 
 export const REQUEST_SOURCE_VALUE = 'mcp-agent'
-export const MCP_FRAMEWORK_VERSION = '1.0'
+export const MCP_FRAMEWORK_VERSION = '2.0'
 
 // ── Metric names ─────────────────────────────────────────────────────────────
 
@@ -242,7 +242,7 @@ export const GATEWAY_NAME = 'harbor'
 
 /** Advertised gateway (MCP server) version. Surfaced through response
  *  `_meta` serverInfo and the `McpServer` implementation identity. */
-export const GATEWAY_VERSION = '1.0.0'
+export const GATEWAY_VERSION = '2.0.0'
 
 // ── MCP 2026-07-28 reserved `_meta` namespace ─────────────────────────────────
 // Keys in the `io.modelcontextprotocol/*` namespace are protocol-defined and

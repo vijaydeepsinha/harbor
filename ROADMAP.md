@@ -5,7 +5,7 @@ It is aspirational — timelines depend on contributor activity.
 
 ---
 
-## 1.0.0 — Code Mode governance (done)
+## 2.0.0 — Code Mode governance (done)
 
 Design and behaviour: `docs/code-mode-governance.md`; rule format: `governance/rules/README.md`.
 

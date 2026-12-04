@@ -7,9 +7,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
-## [1.0.0] — Unreleased
+## [2.0.0] — 2026-12-04
 
-> Everything below is pending the first `1.0.0` tag/release of this project (previous published version: `0.1.0`). No `0.2.0` version was ever published to `package.json` — the stateless-HTTP change originally drafted under a `[0.2.0]` heading is folded in here since it ships as part of this same `1.0.0` release.
+> First release since `0.1.0`. The `0.2.0` (stateless HTTP) and `1.0.0` (MCP 2026-07-28) development tags were never published and have been retired; their changes are folded into this release together with the Code Mode governance layer. This release is a major version because it contains breaking changes (MCP 2026-07-28 only, Node 24, removed deep-import paths).
 
 ### Added
 - **Code Mode governance layer** (`docs/code-mode-governance.md`): durable executions with a persisted original program and `executionId` (`_meta["harbor/execution-id"]`); an activity journal at the sandbox bridge with replay of completed calls, `REPLAY_DIVERGED` detection and crash-safe outcome handling; declarative **Governance Rules** with OpenAPI-operation targeting, request-value conditions, and `ALLOW` / `DENY` / `REQUIRE_APPROVAL`; human approval through the MCP 2026-07-28 multi-round-trip pattern with resume in a fresh isolate; an HTTP fallback for clients without elicitation and execution inspection; pluggable execution stores, terminal code retention and execution-record retention. Governance rule sources and refresh schedules are configured independently in each service's `config.json`, while evaluation, approvals, execution persistence and the activity journal remain centrally controlled. Each service's rule set is isolated; disabled services do not load policy. The central `GOVERNANCE_DEFAULT_DECISION`, `GOVERNANCE_REQUEST_STATE_KEY` and `GOVERNANCE_APPROVAL_TTL_SEC` environment settings remain process-wide. A call no rule targets is ungoverned and allowed (`NO_GOVERNANCE`); a call some rule targets but none matches gets the configured default decision.
@@ -39,7 +39,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   `skill_name` field directly.
 - **Pre-release source/deep-import change:** all provider interfaces now live in SPI; concrete governance/spec/no-op/permission strategies live in adapters; auth orchestration and bearer parsing live in runtime; the token-cache base lives in adapter support. Core retains data types, configuration and errors. Former implementation paths and the runtime wiring re-export were removed rather than kept as compatibility aliases. Update development-build imports to canonical paths. Lint and architectural tests guard the separation; interface members, tool schemas and runtime behaviour are unchanged.
 - **Source layout:** all gateway code lives under `src/` (`src/core`, `src/runtime`, `src/tools`, `src/spi`, `src/adapters`, `src/wiring`, `src/index.ts`); tests stay in `tests/`. The build output is unchanged (`dist/index.js`). Deep imports of the published package resolve as before (`dist/<module>/…`), but anyone importing the TypeScript sources by path must add `src/`. Without `SERVICES_DIR`, the gateway now finds `services/` at the repo (or image) root from both `tsx src/index.ts` and `node dist/index.js`; previously the built entry looked in `dist/services`. `tests/unit/doc-paths.test.ts` fails when a tracked Markdown file names a repository path that does not exist.
-- **Breaking:** Harbor 1.0 implements MCP protocol revision **2026-07-28** only (`legacy: 'reject'`). The 2025 `initialize` / `notifications/initialized` handshake is no longer supported.
+- **Breaking:** Harbor 2.0 implements MCP protocol revision **2026-07-28** only (`legacy: 'reject'`). The 2025 `initialize` / `notifications/initialized` handshake is no longer supported.
 - **Breaking:** HTTP clients must send `MCP-Protocol-Version: 2026-07-28`, `Mcp-Method`, and (for `tools/call`) `Mcp-Name` on every POST, plus the per-request `_meta` envelope (`io.modelcontextprotocol/protocolVersion`, `clientInfo`, `clientCapabilities`).
 - **Breaking:** Replaced `@modelcontextprotocol/sdk` v1 with `@modelcontextprotocol/server` and `@modelcontextprotocol/node` v2 (`createMcpHandler`, `serveStdio`).
 - **Breaking:** HTTP transport is now stateless. Each `/mcp` request creates a fresh MCP server and transport. No `mcp-session-id` header is issued or required.
@@ -83,6 +83,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 
 ### Security
+- `cross-spawn` (dev-only, via ESLint) raised to 7.1.2 for GHSA-ghv9-86vm-4v8m and GHSA-m6qr-m48x-3xhh; `npm audit` reports no vulnerabilities.
 - Updated `@modelcontextprotocol/server` to 2.4.0, `@modelcontextprotocol/node` to 2.1.2 and Zod to 4.6.7, then applied safe transitive lockfile updates. `npm audit --omit=dev` reports no production vulnerabilities.
 
 ---
