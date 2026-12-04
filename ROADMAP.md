@@ -25,7 +25,7 @@ Design and behaviour: `docs/code-mode-governance.md`; rule format: `governance/r
 Found in the 2026-09-27 review and not yet fixed. Several need an owner decision before they are code.
 
 ### Governance semantics
-- [ ] Fail closed for unresolved operations? A call no rule targets is ALLOW (`NO_GOVERNANCE`) even with `GOVERNANCE_DEFAULT_DECISION=DENY`, and a path not in the spec is always untargeted unless a `*` or `/**` rule covers it
+- [x] Fail closed for unresolved operations? **Decided in 2.0.0: no.** A call no rule targets — including a path not in the spec — is ALLOW (`NO_GOVERNANCE`): governance is opt-in per operation. A call a rule targets but no rule matches keeps `GOVERNANCE_DEFAULT_DECISION` (default `DENY`). Deployments that must fail closed everywhere add a gateway catch-all rule
 - [ ] Validate rule targets against the specs: a typo in `operation` / `service` / `path`, or a spec refresh that renames an operationId or drops a path, silently un-governs the operation
 - [ ] `final` pins the broadest final level whatever its action (a gateway `final ALLOW` beats a service `final DENY`)
 - [ ] Operators: `not_in` / `not_equals` on a missing field never match (a DENY rule fails open); no case-insensitive or array-any operators; numeric strings in a body compare strictly
