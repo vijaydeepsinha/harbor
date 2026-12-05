@@ -31,7 +31,7 @@ Community contributions are welcome. See `CONTRIBUTING.md` for setup, coding gui
 
 ## Stability Commitments
 
-See `API_STABILITY.md` for the stability legend. Public APIs marked ✅ Stable follow semver. Interfaces marked 🟡 Experimental may change between minor versions during the 1.x series.
+See `API_STABILITY.md` for the stability legend. Public APIs marked ✅ Stable follow semver. Interfaces marked 🟡 Experimental may change between minor versions during the 2.x series.
 
 ## License
 

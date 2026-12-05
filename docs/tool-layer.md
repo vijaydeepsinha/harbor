@@ -22,7 +22,7 @@ The AI client connects via HTTP POST to `http://<host>:<port>/mcp`.
 
 **Stateless request flow (2026-07-28):**
 
-Harbor 1.0 serves MCP protocol revision **2026-07-28** only (`legacy: 'reject'`). Each `POST /mcp` request carries a per-request `_meta` envelope and gets a fresh `McpServer` from the SDK v2 `createMcpHandler` entry. No session header is issued or required.
+Harbor 2.0 serves MCP protocol revision **2026-07-28** only (`legacy: 'reject'`). Each `POST /mcp` request carries a per-request `_meta` envelope and gets a fresh `McpServer` from the SDK v2 `createMcpHandler` entry. No session header is issued or required.
 
 Every request body's `params` must include:
 
