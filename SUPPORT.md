@@ -19,6 +19,6 @@ in [`SECURITY.md`](SECURITY.md).
 
 ## Supported versions
 
-Only the latest 1.x release receives fixes. Older versions may require upgrading
+Only the latest 2.x release receives fixes. Older versions may require upgrading
 before a fix can be provided. Governance APIs marked experimental in
 [`API_STABILITY.md`](API_STABILITY.md) may change in a minor release.

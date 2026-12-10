@@ -1,6 +1,6 @@
 # API Stability Reference
 
-_Harbor 1.x (`package.json` 1.0.0, `GATEWAY_VERSION`) — stability classifications for all public and internal surfaces_
+_Harbor 2.x (`package.json` 2.0.0, `GATEWAY_VERSION`) — stability classifications for all public and internal surfaces_
 
 ---
 
@@ -18,7 +18,7 @@ _Harbor 1.x (`package.json` 1.0.0, `GATEWAY_VERSION`) — stability classificati
 
 ## Stable APIs
 
-These surfaces are frozen as of 1.0.0. Any change to them is a breaking change and requires a MAJOR version bump.
+These surfaces are frozen as of 2.0.0. Any change to them is a breaking change and requires a MAJOR version bump.
 
 ### MCP Tool Names and Input Schemas
 
@@ -47,7 +47,7 @@ What an `api_execute` program sees is stable: `api.request({ method, path, param
 
 Adding a required member to any of these is a breaking change for every downstream implementor.
 
-Before the first 1.0.0 release, the greenfield source layout was cleaned up:
+Before the 2.0.0 release, the greenfield source layout was cleaned up:
 provider interfaces moved from core to SPI, concrete strategies to adapters,
 auth orchestration/parsing to `src/runtime/auth/`, and the shared cache base
 to `src/adapters/auth/abstract-token-cache.ts`. Former source/deep-import paths
@@ -68,7 +68,7 @@ imports; interface members and runtime behaviour did not change.
 | `ExecutionPersistence` | `src/spi/execution/execution-store.ts` | `name`, `destroy?` plus the execution, activity, approval, decision and lock stores it extends | 🟡 |
 | `GovernanceRuleSource` | `src/spi/governance/rule-source.ts` | `name`, `load(): Promise<GovernanceRuleDocument[]>` (throws rather than return part of a set) | 🟡 |
 
-`ExecutionPersistence` and `GovernanceRuleSource` belong to the Code Mode governance layer, which is new in 1.0.0 and still has open decisions (`ROADMAP.md`); their contracts may gain members in a MINOR release. The `AuditEvent` payload `AuditSink.write` receives is 🟡 (see [Audit event shapes](#audit-event-shapes)).
+`ExecutionPersistence` and `GovernanceRuleSource` belong to the Code Mode governance layer, which is new in 2.0.0 and still has open decisions (`ROADMAP.md`); their contracts may gain members in a MINOR release. The `AuditEvent` payload `AuditSink.write` receives is 🟡 (see [Audit event shapes](#audit-event-shapes)).
 
 ---
 
@@ -179,7 +179,7 @@ The domain errors carrying them all expose `code` and `retryable`: `SandboxError
 
 ## Experimental APIs
 
-These work in 1.0.0 but may change in a MINOR release. Third parties should not build production dependencies on them.
+These work in 2.0.0 but may change in a MINOR release. Third parties should not build production dependencies on them.
 
 ### `src/runtime/sandbox/`
 

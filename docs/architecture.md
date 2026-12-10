@@ -1,6 +1,6 @@
 # Architecture
 
-_Harbor 1.0.0 — Architecture Reference_
+_Harbor 2.0.0 — Architecture Reference_
 _Last updated: 2026-09-27_
 
 ---
@@ -89,7 +89,7 @@ Every other layer imports from here; nothing here imports from another Harbor la
 
 ### `src/spi/` — Extension Contracts   ✅ Stable / 🟡 Experimental (execution, governance)
 
-SPI = _Service Provider Interface_. Defines what the framework calls; `src/adapters/` (or third-party code) implements it. All provider interfaces live here, with declarative contracts only: no loaders, middleware or default strategies. Core holds shared data types, errors and configuration, not provider interfaces. `ExecutionPersistence` and `GovernanceRuleSource` belong to the Code Mode governance layer, new in 1.0.0, and may still gain members in a minor release (`API_STABILITY.md`).
+SPI = _Service Provider Interface_. Defines what the framework calls; `src/adapters/` (or third-party code) implements it. All provider interfaces live here, with declarative contracts only: no loaders, middleware or default strategies. Core holds shared data types, errors and configuration, not provider interfaces. `ExecutionPersistence` and `GovernanceRuleSource` belong to the Code Mode governance layer, new in 2.0.0, and may still gain members in a minor release (`API_STABILITY.md`).
 
 This is a greenfield pre-release cleanup: former implementation and core-contract paths were removed, not kept as compatibility shims. `tests/unit/layer-boundaries.test.ts` checks declarative SPI files, unique contract declarations and dependency boundaries; lint rejects direct runtime/tool adapter imports.
 

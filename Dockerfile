@@ -24,7 +24,7 @@ FROM node:${NODE_VERSION}-alpine AS runtime
 
 LABEL org.opencontainers.image.title="Harbor" \
       org.opencontainers.image.description="MCP gateway that connects AI agents to backend APIs" \
-      org.opencontainers.image.version="1.0.0" \
+      org.opencontainers.image.version="2.0.0" \
       org.opencontainers.image.authors="Vijaydeep Sinha" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/vijaydeepsinha/harbor"

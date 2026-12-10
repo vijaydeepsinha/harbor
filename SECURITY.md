@@ -4,7 +4,8 @@
 
 | Version | Supported |
 |---------|-----------|
-| 1.x     | ✅        |
+| 2.x     | ✅        |
+| < 2.0   | ❌        |
 
 ## Reporting a vulnerability
 

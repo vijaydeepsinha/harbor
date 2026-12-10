@@ -145,7 +145,7 @@ Expected response (JSON, or the same object in a single SSE `data:` event):
       "type": "text",
       "text": "[{\"service\":\"order\",\"description\":\"...\"},{\"service\":\"product\",...},{\"service\":\"tasks\",...}]"
     }],
-    "_meta": { "io.modelcontextprotocol/serverInfo": { "name": "harbor", "version": "1.0.0" } }
+    "_meta": { "io.modelcontextprotocol/serverInfo": { "name": "harbor", "version": "2.0.0" } }
   }
 }
 ```

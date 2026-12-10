@@ -661,13 +661,17 @@ call rather than a fix.
 
 **Governance coverage**
 
-- **Decision:** a call no rule targets is allowed (`NO_GOVERNANCE`) even with
-  `GOVERNANCE_DEFAULT_DECISION=DENY` — the default applies only to calls some
-  rule targets. A path the spec does not have has no `operationId`, so only a
+- **Decided (2.0.0):** a call no rule targets is allowed (`NO_GOVERNANCE`)
+  whatever `GOVERNANCE_DEFAULT_DECISION` says — governance is opt-in per
+  operation, and a gateway without rules behaves as without governance. A
+  call some rule *targets* but no rule *matches* has policy and no evidence
+  it is acceptable, so it gets `GOVERNANCE_DEFAULT_DECISION` (default
+  `DENY`, `NO_MATCHING_RULE`) — fail closed where governance applies.
+  A path the spec does not have has no `operationId`, so only a
   gateway-owned broad rule, a service-owned broad rule for that service, or a
-  `path` rule naming its `{id}`-collapsed form reaches it. Should unresolved
-  operations fail closed? Until decided, a deployment that must fail closed
-  adds a catch-all in the gateway rule directory (§6).
+  `path` rule naming its `{id}`-collapsed form reaches it; a deployment that
+  must also fail closed for untargeted calls adds a catch-all in the gateway
+  rule directory (§6).
 - Rule targets are not checked against the specs. A typo in `service`,
   `operation` or `path` loads fine and targets nothing; a spec refresh that
   renames an `operationId` or drops a path silently un-governs the rules
