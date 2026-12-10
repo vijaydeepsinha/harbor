@@ -188,7 +188,8 @@ export const REGEXP_BEARER_CREDENTIAL_CONTROLS = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7
 export const REGEXP_OPAQUE_TOKEN_STRONG = new RegExp(`^[A-Za-z0-9_-]{${BEARER_OPAQUE_MIN_OCTETS},}$`)
 
 export const REQUEST_SOURCE_VALUE = 'mcp-agent'
-export const MCP_FRAMEWORK_VERSION = '2.0'
+// X-MCP-Version: backend contract version, not the package version — don't bump with releases.
+export const MCP_FRAMEWORK_VERSION = '1.0'
 
 // ── Metric names ─────────────────────────────────────────────────────────────
 
